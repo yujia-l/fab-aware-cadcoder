@@ -80,8 +80,12 @@ cfg = json.load(open(f"{d}/run_config.json"))
 print({k: cfg[k] for k in ("mode", "name", "n_examples", "n_dropped_too_long", "steps", "epochs",
                            "train_minutes", "sec_per_step", "data_sha256", "gpus")})
 log = [json.loads(l) for l in open(f"{d}/train_log.jsonl")]
+log = [r for r in log if "loss" in r]   # drop the end-of-training summary line (it has train_loss, no loss)
 keys = [k for k in ("loss", "rewards/accuracy", "rewards/margin", "learning_rate", "grad_norm") if k in log[-1]]
-for row in log[:: max(1, len(log) // 10)] + [log[-1]]:
+rows = log[:: max(1, len(log) // 10)]
+if rows[-1] is not log[-1]:
+    rows.append(log[-1])
+for row in rows:
     print(row["step"], {k: row.get(k) for k in keys})
 print(f"\\n100 steps ~ {cfg['sec_per_step'] * 100 / 60:.0f} min on this hardware")
 ''')]
