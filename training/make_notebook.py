@@ -70,7 +70,7 @@ first = json.loads(open(DATA_FILE).readline())
 print(f"{DATA_FILE}: {n} lines, keys {list(first)}")
 need = {"sft": [["prompt", "completion"], ["messages"]], "dpo": [["prompt", "chosen", "rejected"]]}[MODE]
 assert any(all(k in first for k in ks) for ks in need), f"MODE={MODE} needs one of {need}"
-'''), code('!pip install -q "transformers==4.51.3" "peft==0.15.2" "accelerate==1.6.0" "bitsandbytes==0.45.5"'),
+'''), code('!pip install -q "transformers==4.51.3" "peft==0.15.2" "accelerate==1.6.0" "bitsandbytes==0.48.0"'),
              code("%%writefile qlora_train.py\n" + src), code('''
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 !python qlora_train.py --mode {MODE} --data {DATA_FILE} --name {NAME} --max_steps {MAX_STEPS} --out {WORKING}/adapters {EXTRA_ARGS}

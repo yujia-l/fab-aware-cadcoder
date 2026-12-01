@@ -294,5 +294,23 @@ def main():
           f"-> 100 steps ~ {cfg['sec_per_step'] * 100 / 60:.0f} min", flush=True)
 
 
+
+# Fix cross-device loss normalization for model-parallel training.
+import transformers.loss.loss_utils as loss_utils
+
+_original_fixed_cross_entropy = loss_utils.fixed_cross_entropy
+
+def device_safe_cross_entropy(
+    source, target, num_items_in_batch=None, *args, **kwargs
+):
+    if torch.is_tensor(num_items_in_batch):
+        num_items_in_batch = num_items_in_batch.to(source.device)
+
+    return _original_fixed_cross_entropy(
+        source, target, num_items_in_batch, *args, **kwargs
+    )
+
+loss_utils.fixed_cross_entropy = device_safe_cross_entropy
+
 if __name__ == "__main__":
     main()
