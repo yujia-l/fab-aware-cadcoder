@@ -1,0 +1,9 @@
+print_id,model,uid,status,file,checker_nosupport,checker_reasons,single_part,size_mm
+P1,B0,00558741,ok,P1_B0_00558741.stl,False,floating_body,False,50.0x50.0x23.4
+P2,B0,00270008,ok,P2_B0_00270008.stl,False,floating_body,False,50.0x38.0x27.7
+P3,B0,00320090,ok,P3_B0_00320090.stl,True,,True,27.3x50.0x19.1
+P4,B0,00892022,ok,P4_B0_00892022.stl,False,thin_wall,True,50.0x6.9x39.0
+P5,B0,00390273,ok,P5_B0_00390273.stl,True,,True,50.0x12.5x12.5
+P6,B0,00582713,ok,P6_B0_00582713.stl,True,,True,50.0x50.0x45.3
+P7,B0,00166331,ok,P7_B0_00166331.stl,False,thin_wall,True,50.0x50.0x0.3
+P8,B0,00688915,ok,P8_B0_00688915.stl,True,,True,50.0x19.3x44.6

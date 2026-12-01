@@ -1,0 +1,44 @@
+# Learning to Generate Printable 3D Models through Fabrication-Aware Fine-Tuning
+
+10-423 Generative AI course project (Yujia Liu, Zhuoyang Wu, Samatva Kasat).
+Starting point: the released [CAD-Coder](https://huggingface.co/gudo7208/CAD-Coder) checkpoint
+(Qwen2.5-7B-Instruct after SFT + GRPO), which writes CadQuery code from a text description.
+
+## Conditions
+
+| | What it is | Owner |
+|---|---|---|
+| **B0** | released CAD-Coder, no extra training (done, `results/B0/`) | Yujia |
+| **B1** | SFT on random train samples, complexity-matched to M1 (control) | Zhuoyang |
+| **M1** | SFT on train samples that pass the printability checker | Yujia |
+| **M2** | DPO: k=8 samples per prompt; chosen = printable & close to GT, rejected = not printable | Samatva |
+
+All models start from B0 with the same QLoRA config. B1 and M1 differ **only** in the data file.
+
+## Shared evaluation protocol (do not change)
+- Same 1000 test prompts: `select_indices(8046, 1000, seed=0)` in `code/common.py`
+- Official sampling: system prompt "You are a helpful assistant.", T=0.7, top-p=0.7, max_tokens=4096
+- `execute.py` → `evaluate.py --fab` (checker **v2**, `code/fab.py`) → `export_print_stls.py` for the 8 print prompts
+- CD follows the Text2CAD protocol (8192 points, scale-normalized, ×1000); mean/median over valid outputs; IR = % invalid
+
+## Layout
+```
+code/           pipeline: generation, execution, evaluation, checker v2, print-study scripts (see code/README.md)
+training/       shared QLoRA SFT + DPO notebook/script
+data/           not tracked: put the CAD-Coder json files here (see data/README.md)
+docs/           CHECKER_V2.md (checker changes + validation), FINDINGS.md (B0 analysis)
+results/B0/     B0 generations (1000 prompts), per-sample metrics + summary under checker v2
+print_study/    32-print study: pre-registered prompts, scoring sheet, STLs per model
+```
+
+## Timeline (poster PDF due Wed Dec 2, presentation Fri Dec 4, final report Dec 10)
+- **Mon:** checker v2 (done) · shared QLoRA notebook + start M2 sampling · relabel train set with v2, build B1/M1 data files · poster template
+- **Tue:** train B1 / M1 / M2, one model each on our own Kaggle (run 20 steps first to time it; save checkpoints to output)
+- **Wed before 1pm:** eval on the 1000 test prompts + `export_print_stls.py`, push results here
+- **Wed after 1pm:** 32 prints + results table/plots, poster assembly
+
+## Conventions
+- Don't commit large files: model checkpoints, raw data, the `work/` execution folders (see `.gitignore`).
+  Share checkpoints via Kaggle datasets / Drive and put the link in the results folder README.
+- Put each model's outputs in `results/<MODEL>/` with the same file names as `results/B0/`.
+- Work on a branch, open a PR, or at least pull before you push.

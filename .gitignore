@@ -1,0 +1,18 @@
+# data and large artifacts
+data/*
+!data/README.md
+work/
+work*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoints/
+outputs/
+cache_*.jsonl
+
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
