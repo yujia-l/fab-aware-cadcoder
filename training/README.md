@@ -11,7 +11,9 @@ Data files (jsonl, one example per line):
 Other keys (e.g. `"meta"`) are ignored.
 
 B1/M1 files: `code/build_training_sets.py` -> `data/matched_v2/{b1,m1}_train_1000.jsonl`.
-M2 pairs: `code/build_dpo_pairs.py pairs` -> `m2_dpo_pairs.jsonl`.
+M2_repair pairs: `code/build_repair_pairs.py` -> `m2_repair_dpo_pairs.jsonl` (378 pairs; train with
+`MODE="dpo"`, `NAME="M2_repair"`, `MAX_STEPS=48`). The original sampled M2 pairs
+(`code/build_dpo_pairs.py pairs` -> `m2_dpo_pairs.jsonl`) are only 32 pairs; see `code/README.md`.
 
 ## Files
 - `qlora_train.py`: the trainer (SFT and DPO). All shared settings are fixed here: 4-bit NF4 base
