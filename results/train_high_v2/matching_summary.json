@@ -1,0 +1,63 @@
+{
+  "seed": 0,
+  "input_labels": 2000,
+  "successful_CAD": 1998,
+  "excluded_test_id_or_exact_prompt": 0,
+  "eligible_pool": {
+    "n": 1998,
+    "no_support_pass": 1526,
+    "support_pass": 1535,
+    "checker_errors": 14,
+    "unknown_no_support_label": 14
+  },
+  "eligible_M1": 1526,
+  "B1": {
+    "n": 1000,
+    "no_support_pass": 791,
+    "support_pass": 795,
+    "checker_errors": 7,
+    "unknown_no_support_label": 7
+  },
+  "M1": {
+    "n": 1000,
+    "no_support_pass": 1000,
+    "support_pass": 1000,
+    "checker_errors": 0,
+    "unknown_no_support_label": 0
+  },
+  "overlap": 517,
+  "operation_quantile_edges": [
+    3.0,
+    5.0,
+    6.0,
+    10.0
+  ],
+  "face_quantile_edges": [
+    6.0,
+    8.0
+  ],
+  "occupied_strata": 15,
+  "matched_strata": 15,
+  "complexity": {
+    "n_ops_total": {
+      "B1_mean": 6.628,
+      "M1_mean": 6.83,
+      "KS_D": 0.043
+    },
+    "n_faces": {
+      "B1_mean": 6.952,
+      "M1_mean": 7.185,
+      "KS_D": 0.046
+    },
+    "prompt_chars": {
+      "B1_mean": 1316.251,
+      "M1_mean": 1325.111,
+      "KS_D": 0.026
+    }
+  },
+  "source_sha256": {
+    "data/cad_data_train_high.json": "e778b3d96a6d36123eb36bcd20c61fd146572358fdb5a7ff0c78d373e6043215",
+    "work/train_high_gt/fab_dataset.csv": "4af0ccd196f05a54219de563a5b55dfb4e1be7156b3b2b3a0159b47ab53e9d75",
+    "data/cad_data_test_cot.json": "76da2fe1e90ec0f1ddc2c77b45eeb5adb0a3e4ea095cd1d05496c5ef66ae9250"
+  }
+}
