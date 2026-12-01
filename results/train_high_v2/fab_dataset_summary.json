@@ -1,0 +1,44 @@
+{
+  "n": 2000,
+  "gt_exec_ok_pct": 99.9,
+  "pass_support_pct": 76.82682682682682,
+  "pass_nosupport_pct": 76.37637637637637,
+  "fail_reason_pct": {
+    "thin_wall": 22.47,
+    "fab_check_error": 0.7,
+    "floating_body": 0.5,
+    "overhang": 0.05
+  },
+  "complexity_pass_vs_fail": {
+    "n_ops_total": {
+      "pass_mean": 6.86697247706422,
+      "fail_mean": 7.983050847457627
+    },
+    "n_faces": {
+      "pass_mean": 7.18610747051114,
+      "fail_mean": 8.819915254237289
+    },
+    "code_chars": {
+      "pass_mean": 574.9193971166449,
+      "fail_mean": 626.2224576271186
+    }
+  },
+  "fab_config": {
+    "target_mm": 50.0,
+    "min_wall_mm": 0.45,
+    "thin_frac_max": 0.05,
+    "overhang_deg": 45.0,
+    "overhang_width_max_mm": 5.0,
+    "bed_tol_mm": 0.1,
+    "n_rays": 2000,
+    "build_volume_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "slicer": null,
+    "slicer_config": null,
+    "seed": 0,
+    "version": "v2"
+  }
+}
