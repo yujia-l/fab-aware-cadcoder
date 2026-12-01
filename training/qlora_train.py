@@ -63,7 +63,7 @@ def parse_args():
     p.add_argument("--alpha", type=int, default=32)
     p.add_argument("--lora_dropout", type=float, default=0.05)
     p.add_argument("--effective_batch", type=int, default=16)
-    p.add_argument("--per_device_batch", type=int, default=None, help="default: 2 (sft), 1 pair (dpo)")
+    p.add_argument("--per_device_batch", type=int, default=None, help="default: 1 (sft), 1 pair (dpo)")
     p.add_argument("--max_len", type=int, default=3072, help="prompt+response tokens; longer examples are dropped")
     p.add_argument("--save_steps", type=int, default=50)
     p.add_argument("--seed", type=int, default=0)
@@ -218,7 +218,7 @@ class JsonlLog(TrainerCallback):
 def main():
     a = parse_args()
     a.lr = a.lr or (2e-4 if a.mode == "sft" else 2e-5)
-    a.per_device_batch = a.per_device_batch or (2 if a.mode == "sft" else 1)
+    a.per_device_batch = a.per_device_batch or 1
     assert a.effective_batch % a.per_device_batch == 0
     accum = a.effective_batch // a.per_device_batch
     random.seed(a.seed)

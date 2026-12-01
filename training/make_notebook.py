@@ -73,7 +73,7 @@ assert any(all(k in first for k in ks) for ks in need), f"MODE={MODE} needs one 
 '''), code('!pip install -q "transformers==4.51.3" "peft==0.15.2" "accelerate==1.6.0" "bitsandbytes==0.48.0"'),
              code("%%writefile qlora_train.py\n" + src), code('''
 !nvidia-smi --query-gpu=name,memory.total --format=csv
-!python qlora_train.py --mode {MODE} --data {DATA_FILE} --name {NAME} --max_steps {MAX_STEPS} --out {WORKING}/adapters {EXTRA_ARGS}
+!PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python qlora_train.py --mode {MODE} --data {DATA_FILE} --name {NAME} --max_steps {MAX_STEPS} --out {WORKING}/adapters {EXTRA_ARGS}
 '''), code('''
 d = f"{WORKING}/adapters/{NAME}"
 cfg = json.load(open(f"{d}/run_config.json"))

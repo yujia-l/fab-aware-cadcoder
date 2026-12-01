@@ -1,0 +1,42 @@
+{
+  "mode": "sft",
+  "data": "/kaggle/input/datasets/zhuoyangwu123/cadcoder-b1-training/b1_train_1000.jsonl",
+  "name": "B1_timing_retry",
+  "out": "/kaggle/working/adapters",
+  "model": "gudo7208/CAD-Coder",
+  "max_steps": 20,
+  "epochs": 0.317,
+  "lr": 0.0002,
+  "beta": 0.1,
+  "rank": 16,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "effective_batch": 16,
+  "per_device_batch": 1,
+  "max_len": 3072,
+  "save_steps": 50,
+  "seed": 0,
+  "limit": null,
+  "no_4bit": false,
+  "grad_accum": 16,
+  "n_examples": 1000,
+  "n_dropped_too_long": 0,
+  "data_sha256": "6e5ff46d30cb4080",
+  "steps": 20,
+  "train_minutes": 14.4,
+  "sec_per_step": 43.2,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "lora_targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "quant": "nf4-4bit"
+}
