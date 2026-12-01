@@ -28,5 +28,5 @@ Training prompts use the train file's code-only format; evaluation uses the test
 Check IR and the `<think>` rate after eval.
 
 ## Next
-`code/eval_adapter_kaggle.ipynb` with `NAME="M1"` -> `M1_test1000.jsonl` (same 1,000 test prompts, seed 0),
+`code/lora_eval_kaggle.ipynb` (adapter uploaded as a Kaggle Dataset) -> `M1_test1000.jsonl` (same 1,000 test prompts, seed 0),
 then execute + checker v2 + print STLs on CPU; results go in this folder.
