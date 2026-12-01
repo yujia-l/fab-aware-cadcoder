@@ -10,6 +10,9 @@ Data files (jsonl, one example per line):
 `prompt` is the raw user message (no template); the script adds the ChatML wrapper and `<|im_end|>`.
 Other keys (e.g. `"meta"`) are ignored.
 
+B1/M1 files: `code/build_training_sets.py` -> `data/matched_v2/{b1,m1}_train_1000.jsonl`.
+M2 pairs: `code/build_dpo_pairs.py pairs` -> `m2_dpo_pairs.jsonl`.
+
 ## Files
 - `qlora_train.py`: the trainer (SFT and DPO). All shared settings are fixed here: 4-bit NF4 base
   (B0 = `gudo7208/CAD-Coder`), LoRA r=16 / alpha=32 on q,k,v,o,gate,up,down, effective batch 16,

@@ -69,6 +69,22 @@ python evaluate.py --data data/cad_data_test_cot.json --preds runs/m1_test1000.j
     --gt_work work/gt --name M1 --fab
 ```
 
+## B1 / M1 training sets (complexity-matched)
+
+`build_training_sets.py` builds both SFT sets from the checker-v2 labels of 2,000 `train_high` shapes
+(`results/train_high_v2/fab_dataset.csv`, from `fab_dataset.py`); no CAD execution:
+
+```bash
+python code/build_training_sets.py --labels results/train_high_v2/fab_dataset.csv   # -> data/matched_v2/
+```
+
+M1 = 1,000 shapes that pass checker v2 without supports. B1 = 1,000 shapes drawn regardless of
+printability with the same count in each of 15 strata (operation-count quintile x face-count tercile).
+Writes `m1_train_1000.jsonl` / `b1_train_1000.jsonl` (CAD-Coder `{"messages": [...]}` rows, one per
+line; use them directly as `DATA_FILE` in `training/`), the manifests, `complexity_matching_stats.csv`
+and `matching_summary.json` (KS statistics, pass rates). Note: B1 and M1 share 517 examples and B1 is
+79% printable, so the two differ on roughly 200 non-printable examples.
+
 ## M2 data: k samples per training prompt -> DPO pairs
 
 `m2_sampling_kaggle.ipynb` (Kaggle, GPU T4 x2) draws k=8 samples from B0 for 1,000 `train_high` prompts

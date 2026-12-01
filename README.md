@@ -28,6 +28,7 @@ training/       shared QLoRA SFT + DPO notebook/script
 data/           not tracked: put the CAD-Coder json files here (see data/README.md)
 docs/           CHECKER_V2.md (checker changes + validation), FINDINGS.md (B0 analysis)
 results/B0/     B0 generations (1000 prompts), per-sample metrics + summary under checker v2
+results/train_high_v2/  checker-v2 labels for 2,000 train_high shapes + B1/M1 matching (manifests, stats, KS)
 print_study/    32-print study: pre-registered prompts, scoring sheet, STLs per model
 ```
 

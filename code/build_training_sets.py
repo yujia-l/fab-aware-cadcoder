@@ -1,4 +1,11 @@
-"""Build matched B1/M1 SFT sets from Checker V2 labels; no CAD execution."""
+"""Build matched B1/M1 SFT sets from Checker V2 labels; no CAD execution.
+
+  python code/build_training_sets.py --labels results/train_high_v2/fab_dataset.csv
+
+Writes to --out (default data/matched_v2/): b1_train_<n>.jsonl and m1_train_<n>.jsonl (one CAD-Coder
+{"messages": [...]} row per line, the format training/qlora_train.py reads), the two manifests,
+complexity_matching_stats.csv and matching_summary.json.
+"""
 import argparse
 import hashlib
 import json
@@ -120,7 +127,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for name, frame in [('b1',b1),('m1',m1)]:
         records = [raw[i] for i in frame.idx]
-        write_json(out / f'{name}_train_{a.n}.json', records)
+        # JSONL, one example per line: the format training/qlora_train.py expects
+        with open(out / f'{name}_train_{a.n}.jsonl', 'w', encoding='utf-8') as f:
+            for r in records:
+                f.write(json.dumps(r, ensure_ascii=False) + '\n')
         frame.to_csv(out / f'{name}_manifest.csv', index=False)
     table = pd.concat([pool.groupby(['op_bin','face_bin']).size().rename('pool'),
                        printable.groupby(['op_bin','face_bin']).size().rename('printable_pool'),
