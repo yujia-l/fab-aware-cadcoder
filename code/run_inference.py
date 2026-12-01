@@ -16,18 +16,22 @@ for every (re)start, for the compute section of the report.
 Examples
   python run_inference.py --data data/cad_data_test_cot.json --out runs/b0_test1000.jsonl --n 1000 --tp 2
   python run_inference.py --data data/cad_data_train_high.json --out runs/b0_train_k8.jsonl --n 500 --k 8 --tp 2
+  python run_inference.py --data data/cad_data_test_cot.json --out runs/m1_test1000.jsonl --n 1000 --tp 2 \
+      --lora adapters/M1      # trained adapters: same prompts, same sampling, adapter on top of B0
 """
 import argparse
 import json
 import os
 import time
 
-from common import build_prompt, extract_code, load_data, select_indices
+from common import build_prompt, extract_code, load_data, select_indices, to_cot_prompt
 
 
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="gudo7208/CAD-Coder")
+    p.add_argument("--lora", default=None, help="path to a LoRA adapter (B1/M1/M1'/M2) applied on top of --model")
+    p.add_argument("--max_lora_rank", type=int, default=16)
     p.add_argument("--data", required=True, help="CAD-Coder json/jsonl file")
     p.add_argument("--out", required=True, help="output .jsonl")
     p.add_argument("--n", type=int, default=None, help="random subset size (default: all)")
@@ -43,6 +47,8 @@ def parse_args():
     p.add_argument("--max_model_len", type=int, default=8192)
     p.add_argument("--enforce_eager", action="store_true", help="vLLM: skip CUDA graphs (saves memory)")
     p.add_argument("--hf_batch", type=int, default=8, help="hf backend: prompts per generate() call")
+    p.add_argument("--cot_prompt", action="store_true",
+                   help="rewrite train-file prompts into the test-time CoT prompt (use for M2 sampling)")
     p.add_argument("--chunk", type=int, default=128, help="prompts per write-out (resume granularity)")
     return p.parse_args()
 
@@ -53,13 +59,18 @@ class VLLMBackend:
         self.llm = LLM(model=a.model, tensor_parallel_size=a.tp, trust_remote_code=True,
                        dtype=a.dtype, gpu_memory_utilization=a.gpu_mem,
                        max_model_len=a.max_model_len, seed=a.seed,
-                       enforce_eager=a.enforce_eager, disable_custom_all_reduce=a.tp > 1)
+                       enforce_eager=a.enforce_eager, disable_custom_all_reduce=a.tp > 1,
+                       **({"enable_lora": True, "max_lora_rank": a.max_lora_rank} if a.lora else {}))
+        self.lora = None
+        if a.lora:
+            from vllm.lora.request import LoRARequest
+            self.lora = LoRARequest("adapter", 1, os.path.abspath(a.lora))
         self.sp = SamplingParams(n=a.k, temperature=a.temperature, top_p=a.top_p,
                                  max_tokens=a.max_tokens, seed=a.seed)
 
     def generate(self, prompts, chunk_id):
         res = []
-        for o in self.llm.generate(prompts, self.sp):
+        for o in self.llm.generate(prompts, self.sp, lora_request=self.lora):
             res.append([(c.text, len(o.prompt_token_ids), len(c.token_ids), c.finish_reason)
                         for c in o.outputs])
         return res
@@ -75,6 +86,9 @@ class HFBackend:
             self.tok.pad_token = self.tok.eos_token
         self.model = AutoModelForCausalLM.from_pretrained(
             a.model, torch_dtype=getattr(torch, a.dtype), device_map="auto").eval()
+        if a.lora:
+            from peft import PeftModel
+            self.model = PeftModel.from_pretrained(self.model, a.lora).eval()
         self.eos = {self.tok.eos_token_id, self.tok.convert_tokens_to_ids("<|im_end|>")}
 
     def generate(self, prompts, chunk_id):
@@ -131,14 +145,18 @@ def main():
     with open(a.out, "a", encoding="utf-8") as fout:
         for s in range(0, len(todo), a.chunk):
             chunk = todo[s:s + a.chunk]
-            prompts = [build_prompt(data[i]["messages"][0]["content"]) for i in chunk]
-            for i, draws in zip(chunk, backend.generate(prompts, s)):
+            users = [data[i]["messages"][0]["content"] for i in chunk]
+            if a.cot_prompt:
+                users = [to_cot_prompt(u) for u in users]
+            prompts = [build_prompt(u) for u in users]
+            for i, user, draws in zip(chunk, users, backend.generate(prompts, s)):
                 uid = os.path.basename(data[i].get("model_path", f"sample_{i}")).replace(".pth", "")
                 for d, (text, n_prompt, n_tok, fin) in enumerate(draws):
                     n_gen += n_tok
                     fout.write(json.dumps({
                         "idx": i, "uid": uid, "draw": d, "response": text, "code": extract_code(text),
                         "n_prompt_tokens": n_prompt, "n_gen_tokens": n_tok, "finish_reason": fin,
+                        **({"prompt": user} if a.cot_prompt else {}),
                     }, ensure_ascii=False) + "\n")
             fout.flush()
             el = time.time() - t0
