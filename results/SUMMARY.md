@@ -1,0 +1,31 @@
+# All models on the shared test set
+
+Same 1,000 test prompts (seed 0), same sampling (T = 0.7, top_p = 0.7, 4,096 tokens, vLLM fp16, Kaggle 2×T4),
+scored with `execute.py` + `evaluate.py --fab` (checker v2) on the 985 prompts whose GT executes.
+B1/M1 code re-extracted with `code/reextract_lenient.py` (identical to the standard extractor on B0).
+
+| Metric | B0 | B1 | M1 | M2_repair |
+|---|---|---|---|---|
+| Training | released CAD-Coder | SFT, 1k matched random | SFT, 1k printable-only | DPO, 373 repair pairs |
+| IR % | 0.91 | 1.73 | 8.22 | 0.71 |
+| Printable w/o supports %, all prompts | 89.1 | 88.9 | 82.1 | 89.4 |
+| Printable w/o supports %, valid outputs | 90.0 | 90.5 | 89.5 | 90.1 |
+| Printable with supports %, all prompts | 93.3 | 92.4 | 86.1 | 93.4 |
+| Thin wall / floating / overhang, % of valid | 5.84 / 3.18 / 2.05 | 5.99 / 2.69 / 2.07 | 6.19 / 3.54 / 1.88 | 5.93 / 2.97 / 2.04 |
+| Printable w/o supports %, low / mid / high complexity | 92.8 / 93.3 / 79.9 | 92.8 / 93.0 / 79.5 | 87.5 / 86.3 / 71.0 | 93.4 / 93.8 / 79.5 |
+| Median CD ×10³ | 6.95 | 8.70 | 4.68 | 8.31 |
+| Median centered CD ×10³ | 4.06 | 3.38 | 1.81 | 4.41 |
+| Stated dims within 5%, % of all scored | 1.6 | 31.7 | 26.3 | 1.7 |
+
+Paired tests (printable without supports, prompts valid for both models; exact McNemar):
+- B0 -> B1: 17 fail -> pass, 13 pass -> fail (n = 961, p = 0.58)
+- B1 -> M1: 12 fail -> pass, 19 pass -> fail (n = 893, p = 0.28)  <- the filtering effect
+- B0 -> M1: 15 fail -> pass, 19 pass -> fail (n = 897, p = 0.61)
+- B0 -> M2_repair: 16 fail -> pass, 13 pass -> fail (p = 0.71; see `M2_repair/README.md`)
+
+Stated dimensions within 5% (single-part prompts valid for both): B0 16/457 -> B1 308/457; B1 290/428 vs M1 258/428.
+
+Takeaways: no training condition changes printability, consistent with the M2 sampling finding that
+printability is fixed by the prompt (only 2.4% of training prompts have mixed outcomes across 8 samples).
+SFT on GT code (B1 and M1 alike) fixes most of B0's double-applied sketch scale. M1 loses CoT-format
+robustness (66 responses without code), B1 does not.

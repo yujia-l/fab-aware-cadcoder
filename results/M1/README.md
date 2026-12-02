@@ -61,11 +61,11 @@ Paired, prompt by prompt:
 - **CD:** paired median difference 0.000 (Wilcoxon p = 0.09); no generated program is identical to B0's.
 - **Dimensions improve a lot:** B0 applies the sketch scale twice (parts ~0.75x the stated size; median
   dimension error 0.25). M1 matches the stated dimensions within 5% on 60% of single-part prompts
-  (median error 0.0002). This comes from SFT on GT code in general, not from the printability filter:
-  B1 is needed to tell (expected to show the same effect).
+  (median error 0.0002). B1 shows the same gain (67%), so it comes from SFT on GT code, not from the
+  printability filter.
 - **Print study:** checker verdicts on the 8 pre-registered prompts are the same as B0's
   (P1, P2, P4, P7 fail; P3, P5, P6, P8 pass), consistent with printability being fixed by the prompt.
 
 Summary: filtering the SFT data for printability does not make outputs more printable (as the M2
-sampling finding predicts). SFT on code-only targets costs format robustness under the CoT prompt
+sampling finding predicts; vs B1 on 893 jointly valid prompts: 12 fail -> pass, 19 pass -> fail, p = 0.28). SFT on code-only targets costs format robustness under the CoT prompt
 (IR 0.9% -> 8.2%) but fixes most of B0's double-scaling error.
