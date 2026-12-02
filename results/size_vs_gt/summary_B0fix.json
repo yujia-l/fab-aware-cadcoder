@@ -1,0 +1,86 @@
+{
+  "name": "B0fix",
+  "n_prompts": 1000,
+  "n_gt_failed_excluded": 15,
+  "n_scored": 985,
+  "n_eval_errors_excluded": 0,
+  "mean_cd": 106.01541369309776,
+  "median_cd": 6.956530339111634,
+  "ir": 0.8121827411167513,
+  "mean_cd_ci95": [
+    83.64727867708594,
+    140.8384621231368
+  ],
+  "median_cd_ci95": [
+    3.3598306658191492,
+    14.21653361741668
+  ],
+  "ir_ci95": [
+    0.30456852791878175,
+    1.4213197969543148
+  ],
+  "mean_iou": 0.5634826690374867,
+  "mean_cd_centered": 28.790444135912438,
+  "median_cd_centered": 3.9167223498172117,
+  "median_cd_centered_ci95": [
+    1.7940038717787834,
+    7.545747958581093
+  ],
+  "dim_err_pred_median": 1.6273776659876563e-05,
+  "dim_err_gt_median": 3.164333916918575e-05,
+  "dim_within5pct_pred": 44.568527918781726,
+  "dim_within5pct_gt": 42.63959390862944,
+  "n_with_stated_dims": 464,
+  "failure_breakdown": {
+    "error": 7,
+    "empty": 1
+  },
+  "truncated_generations": 0,
+  "fab_config": {
+    "target_mm": 50.0,
+    "min_wall_mm": 0.45,
+    "thin_frac_max": 0.05,
+    "overhang_deg": 45.0,
+    "overhang_width_max_mm": 5.0,
+    "bed_tol_mm": 0.1,
+    "n_rays": 2000,
+    "build_volume_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "slicer": null,
+    "slicer_config": null,
+    "seed": 0,
+    "version": "v2"
+  },
+  "fab_rate_support_all": 93.29949238578679,
+  "fab_rate_nosupport_all": 89.13705583756345,
+  "fab_rate_support_given_valid": 94.06345957011258,
+  "fab_rate_nosupport_given_valid": 89.86693961105425,
+  "fab_fail_reasons_given_valid_pct": {
+    "thin_wall": 5.94,
+    "floating_body": 3.17,
+    "overhang": 2.15
+  },
+  "by_complexity_tertile": {
+    "low": {
+      "n": 335,
+      "ir": 0.5970149253731344,
+      "median_cd": 0.29513491800184916,
+      "fab_nosupport_all": 92.83582089552239
+    },
+    "mid": {
+      "n": 357,
+      "ir": 0.2801120448179272,
+      "median_cd": 11.653149025322296,
+      "fab_nosupport_all": 93.27731092436974
+    },
+    "high": {
+      "n": 293,
+      "ir": 1.7064846416382253,
+      "median_cd": 21.618247742415093,
+      "fab_nosupport_all": 79.86348122866895
+    }
+  }
+}

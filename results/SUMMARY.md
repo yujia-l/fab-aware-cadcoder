@@ -30,3 +30,7 @@ Takeaways: no training condition changes printability, consistent with the M2 sa
 printability is fixed by the prompt (only 2.4% of training prompts have mixed outcomes across 8 samples).
 SFT on GT code (B1 and M1 alike) fixes most of B0's double-applied sketch scale. M1 loses CoT-format
 robustness (66 responses without code), B1 does not.
+
+## Size vs the GT shape (exploratory, added Dec 2)
+Size within 5% of GT and printable without supports ("usable part"), 985 prompts: B0 4.7%, B0 + scale fix
+(no training) 71.8%, B1 56.9%, M1 49.2%, M2_repair 4.3%. Details and caveats: `results/size_vs_gt/README.md`.
