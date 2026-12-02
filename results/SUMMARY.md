@@ -21,7 +21,8 @@ Paired tests (printable without supports, prompts valid for both models; exact M
 - B0 -> B1: 17 fail -> pass, 13 pass -> fail (n = 961, p = 0.58)
 - B1 -> M1: 12 fail -> pass, 19 pass -> fail (n = 893, p = 0.28)  <- the filtering effect
 - B0 -> M1: 15 fail -> pass, 19 pass -> fail (n = 897, p = 0.61)
-- B0 -> M2_repair: 16 fail -> pass, 13 pass -> fail (p = 0.71; see `M2_repair/README.md`)
+- B0 -> M2_repair: 11 fail -> pass, 10 pass -> fail (n = 973, p = 1.0). Counting invalid outputs as failures
+  (all 985 prompts): 16 vs 13, p = 0.71, as in `M2_repair/README.md`
 
 Stated dimensions within 5% (single-part prompts valid for both): B0 16/457 -> B1 308/457; B1 290/428 vs M1 258/428.
 
