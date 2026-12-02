@@ -1,0 +1,17 @@
+print_id,stratum,pool_size,uid,file,predicted_printable_nosupport,predicted_reasons,wall_p05_mm,overhang_max_width_mm,floating_bodies,size_mm
+V01,pass_clear,792,00039104,V01_B0_00039104.stl,True,,3.847,0.0,0,23.1x23.1x50.0
+V02,pass_clear,792,00873313,V02_B0_00873313.stl,True,,1.18,0.0,0,30.9x30.9x50.0
+V03,pass_clear,792,00953096,V03_B0_00953096.stl,True,,4.379,0.0,0,50.0x35.0x35.0
+V04,pass_border,43,00036066,V04_B0_00036066.stl,True,,0.469,0.0,0,50.0x47.0x3.5
+V05,pass_border,43,00823786,V05_B0_00823786.stl,True,,1.9,3.16,0,50.0x38.0x38.0
+V06,pass_border,43,00890523,V06_B0_00890523.stl,True,,0.587,0.0,0,26.5x26.5x50.0
+V07,thin_severe,34,00197220,V07_B0_00197220.stl,False,thin_wall,0.133,0.0,0,0.1x32.5x50.0
+V08,thin_severe,34,00489212,V08_B0_00489212.stl,False,thin_wall,0.133,0.0,0,50.0x20.0x0.3
+V09,thin_border,16,00389490,V09_B0_00389490.stl,False,thin_wall,0.347,0.0,0,0.3x18.1x50.0
+V10,thin_border,16,00613340,V10_B0_00613340.stl,False,thin_wall,0.347,0.0,0,50.0x16.7x0.3
+V11,thin_border,16,00642721,V11_B0_00642721.stl,False,thin_wall,0.309,0.0,0,38.1x50.0x25.9
+V12,floating,20,00113091,V12_B0_00113091.stl,False,floating_body,4.947,3.97,1,50.0x24.8x14.9
+V13,floating,20,00406637,V13_B0_00406637.stl,False,floating_body,5.0,2.73,1,50.0x12.5x22.5
+V14,floating,20,00575473,V14_B0_00575473.stl,False,floating_body,3.732,3.73,2,16.0x16.0x50.0
+V15,overhang,14,00055496,V15_B0_00055496.stl,False,overhang,2.747,6.35,0,16.2x50.0x31.0
+V16,overhang,14,00639016,V16_B0_00639016.stl,False,overhang,21.736,5.47,0,36.4x31.0x50.0

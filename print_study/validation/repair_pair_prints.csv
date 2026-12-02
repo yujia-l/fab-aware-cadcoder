@@ -1,0 +1,13 @@
+print_id,side,train_idx,uid,edit,file,predicted_printable_nosupport,predicted_reasons,wall_p05_mm,cd_repaired_vs_orig,size_mm
+R1,orig,2166,00758472,0.0029->0.0045,R1_orig_2166.stl,False,thin_wall,0.387,0.0049,1.0x1.0x50.0
+R1,repaired,2166,00758472,0.0029->0.0045,R1_repaired_2166.stl,True,,0.6,0.0049,1.0x1.0x50.0
+R2,orig,7665,00478992,0.0078->0.0129,R2_orig_7665.stl,False,thin_wall,0.26,0.0631,1.0x1.0x50.0
+R2,repaired,7665,00478992,0.0078->0.0129,R2_repaired_7665.stl,True,,0.6,0.0631,1.7x1.7x50.0
+R3,orig,299,00986953,-0.0063->-0.009,R3_orig_299.stl,False,thin_wall,0.42,0.0215,0.4x10.3x50.0
+R3,repaired,299,00986953,-0.0063->-0.009,R3_repaired_299.stl,True,,0.6,0.0215,0.6x10.3x50.0
+R4,orig,4570,00936400,0.0083->0.0158,R4_orig_4570.stl,False,thin_wall,0.1,0.0831,1.1x1.1x50.0
+R4,repaired,4570,00936400,0.0083->0.0158,R4_repaired_4570.stl,True,,0.6,0.0831,2.1x2.1x50.0
+R5,orig,308,00983462,shrink_loop0,R5_orig_308.stl,False,thin_wall,0.18,0.0375,1.8x1.8x50.0
+R5,repaired,308,00983462,shrink_loop0,R5_repaired_308.stl,True,,0.6,0.0375,1.8x1.8x50.0
+R6,orig,5532,00869022,shrink_loop0,R6_orig_5532.stl,False,thin_wall,0.267,0.03,9.1x4.5x50.0
+R6,repaired,5532,00869022,shrink_loop0,R6_repaired_5532.stl,True,,0.6,0.03,9.1x4.5x50.0

@@ -147,13 +147,29 @@ class Collator:
 
 
 # ----------------------------------------------------------------------------- DPO
-def seq_logps(model, batch):
-    """Sum of log-probs of the response tokens of every sequence in the batch."""
-    logits = model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"]).logits[:, :-1]
-    labels = batch["labels"][:, 1:].to(logits.device)
-    mask = labels != -100
-    lp = torch.gather(F.log_softmax(logits.float(), -1), 2, labels.clamp(min=0).unsqueeze(-1)).squeeze(-1)
-    return (lp * mask).sum(-1)
+def _chunk_logps(lm_head, h, labels):
+    lp = F.log_softmax(lm_head(h).float(), -1)
+    return (torch.gather(lp, 2, labels.clamp(min=0).unsqueeze(-1)).squeeze(-1) * (labels != -100)).sum(-1)
+
+
+def seq_logps(model, batch, chunk=256):
+    """Sum of log-probs of the response tokens of every sequence in the batch.
+
+    Same result as log_softmax over the full logits, but the 152k-vocab logits are built 256 positions
+    at a time (recomputed in backward), and prompt-only chunks are skipped. The full-logits version
+    ran out of memory on the longest DPO pairs (OOM on a 22 GB L4)."""
+    from torch.utils.checkpoint import checkpoint
+    base = model.get_base_model() if hasattr(model, "get_base_model") else model
+    h = base.model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"]).last_hidden_state[:, :-1]
+    head = base.get_output_embeddings()
+    h = h.to(head.weight.device)
+    labels = batch["labels"][:, 1:].to(h.device)
+    total = torch.zeros(h.shape[0], device=h.device, dtype=torch.float32)
+    for s in range(0, h.shape[1], chunk):
+        lab = labels[:, s:s + chunk]
+        if (lab != -100).any():
+            total = total + checkpoint(_chunk_logps, head, h[:, s:s + chunk], lab, use_reentrant=False)
+    return total
 
 
 class DPOTrainer(Trainer):

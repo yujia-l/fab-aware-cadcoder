@@ -38,3 +38,21 @@ Same scaling and orientation rules. If a prompt's output is invalid (code doesn'
 - `score_0to3`: 0 = failed / detached / no output; 1 = finished but badly defective; 2 = minor defects; 3 = clean and complete
 - `single_piece_yes_no`: whether it came out as one connected part
 - Photograph every part; measure the three dimensions with calipers; record print time
+
+## Change of plan (Dec 1): checker validation + repair before/after instead of 4 plates of the same shapes
+B0, M1 and M2_repair produce nearly the same geometry on P1-P8 (identical checker verdicts; P6 is even the
+same code), so printing each prompt once per model would mostly print the same part three times. The
+model comparison is reported from the full 1,000-prompt evaluation instead, and the printer is used where
+it adds information:
+- **P1-P8, B0 plate** (+ M1's P1, the one shape that differs): as pre-registered.
+- **V01-V16, held-out checker validation** (`validation/validation_prints.csv`): B0 test outputs not used to
+  calibrate checker v2 (pilot and P1-P8 excluded), random within strata of the checker's verdict, with
+  borderline strata (walls 0.30-0.65 mm, overhang widths 3-5 mm). Predictions are written down before printing.
+- **R1-R6, repair before/after** (`validation/repair_pair_prints.csv`): M2_repair training pairs, original
+  (checker: thin wall) and repaired (checker: pass) printed side by side, to test whether the repair rule
+  makes parts printable.
+Selection: `code/select_validation_prints.py` (seed 0). Same export as P1-P8 (50 mm, checker orientation,
+do not re-orient or rescale in the slicer). Score with `validation/scoring_sheet_validation.csv`.
+Note before printing: 4 of the 6 repair pairs (and 34% of all 278 repair pairs) are needle-like rods
+(~1-2 mm x 50 mm, standing upright in the checker's orientation). The checker does not model slenderness,
+so a "repaired" rod may still fail; that outcome would show a checker blind spot, not only a repair failure.

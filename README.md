@@ -11,7 +11,8 @@ Starting point: the released [CAD-Coder](https://huggingface.co/gudo7208/CAD-Cod
 | **B0** | released CAD-Coder, no extra training (done, `results/B0/`) | Yujia |
 | **B1** | SFT on random train samples, complexity-matched to M1 (control) | Zhuoyang |
 | **M1** | SFT on train samples that pass the printability checker | Yujia |
-| **M2** | DPO: k=8 samples per prompt; chosen = printable & close to GT, rejected = not printable | Samatva |
+| **M2** | DPO on sampled pairs: k=8 B0 samples per prompt; chosen = printable & close to GT, rejected = not printable. **Only 32 pairs** (printability is set by the prompt), so it is reported as a finding, not trained | Samatva |
+| **M2_repair** | DPO on repaired pairs: rejected = a B0 sample that fails only on thin walls; chosen = the same sample with one number (or hole loop) minimally edited until checker v2 passes; plus 100 "don't over-thicken" anchors. 378 pairs, 48 steps (see `code/README.md`) | Yujia (data), Samatva (training) |
 
 All models start from B0 with the same QLoRA config. B1 and M1 differ **only** in the data file.
 

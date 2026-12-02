@@ -56,10 +56,13 @@ k samples per prompt (for rejection-sampling SFT / DPO pairs later):
 `python run_inference.py --data data/cad_data_train_high.json --out runs/b0_train_k8.jsonl --n 500 --k 8`
 then `execute.py` as above and `evaluate.py --draw d` for each draw.
 
-## Evaluating trained models (B1 / M1 / M1′ / M2)
+## Evaluating trained models (B1 / M1 / M1′ / M2_repair)
 
 `run_inference.py --lora <adapter dir>` applies a LoRA adapter from `training/qlora_train.py` on top of
-B0, with the same prompts and sampling as B0. Then execute + evaluate exactly as for B0:
+B0, with the same prompts and sampling as B0. On a GPU notebook, use `lora_eval_kaggle.ipynb` (2×T4,
+the same hardware as B0; attach the adapter folder as a Dataset) or `lora_eval_colab.ipynb` (one L4 or
+A100; adapter in Drive). Both are built by `make_eval_notebook.py`; set `NAME` and the adapter path.
+Then execute + evaluate exactly as for B0:
 
 ```bash
 python run_inference.py --data data/cad_data_test_cot.json --out runs/m1_test1000.jsonl --n 1000 --tp 2 \
@@ -85,7 +88,13 @@ line; use them directly as `DATA_FILE` in `training/`), the manifests, `complexi
 and `matching_summary.json` (KS statistics, pass rates). Note: B1 and M1 share 517 examples and B1 is
 79% printable, so the two differ on roughly 200 non-printable examples.
 
-## M2 data: k samples per training prompt -> DPO pairs
+## M2: DPO data from B0's own samples
+
+M2 went through two versions. Both start from the same k=8 samples. **Sampled pairs** (the original
+plan) turned out to be almost empty, and that is a result in itself. **Repaired pairs (M2_repair)** are
+what we trained.
+
+### Step 1: k=8 B0 samples per training prompt, labelled with checker v2
 
 `m2_sampling_kaggle.ipynb` (Kaggle, GPU T4 x2) draws k=8 samples from B0 for 1,000 `train_high` prompts
 (seed 0). `--cot_prompt` rewrites the train file's short code-only prompt into the test-time CoT prompt
@@ -96,14 +105,90 @@ editing any inlined file. Then, on CPU:
 ```bash
 python execute.py --data data/cad_data_train_high.json --preds runs/m2_train_k8.jsonl --work work/m2 --gt_work work/m2_gt
 python build_dpo_pairs.py label --data data/cad_data_train_high.json --preds runs/m2_train_k8.jsonl --work work/m2 --gt_work work/m2_gt
+```
+
+`label` writes `work/m2/labels_v2.jsonl`: for each of the 8,000 samples, the CD to the GT shape and the
+full checker v2 result (`fab_ok_nosupport`, `fab_reasons`, `wall_p05_mm`, ...). Results are cached.
+
+### Step 2a: sampled pairs (original M2): too few to train on
+
+```bash
 python build_dpo_pairs.py pairs --data data/cad_data_train_high.json --preds runs/m2_train_k8.jsonl --work work/m2 --out data_files
 ```
 
-`label` records CD to the GT shape and the checker v2 result for every sample (cached). `pairs` keeps
-chosen = printable without supports with CD <= rejected CD + delta (default 1.0, x1e3), rejected =
-executes but fails a printability check, same prompt, at most 2 pairs per prompt. Writes
-`m2_dpo_pairs.jsonl` (`{"prompt","chosen","rejected","meta"}`, for `training/`), `m1prime_sft.jsonl`
-(chosen samples only, for M1′) and `m2_pair_yield.json` (pair yield for a grid of delta values).
+`pairs` builds pairs from the same prompt: chosen = printable without supports with CD <= rejected CD +
+delta (default 1.0, x1e3), rejected = executes but fails a printability check, at most 2 pairs per
+prompt. It writes `m2_dpo_pairs.jsonl`, `m1prime_sft.jsonl` (chosen samples only, for M1′) and
+`m2_pair_yield.json` (pair yield over a grid of delta values).
+
+**Result: printability is set by the prompt, not by sampling.** Of the 986 prompts where all 8 samples
+executed, 741 are printable 8/8, 223 are printable 0/8, and only 22 are mixed. That gives **32 pairs from
+20 prompts**, too few for DPO. The failures are mostly faithful to the spec: the GT shape itself is
+printable for only 11 of the 223 "never printable" prompts, so B0 draws the thin walls the description
+asks for. On the test set B0 is 89.1% printable without supports vs 87.1% for the GT shapes.
+
+### Step 2b: repaired pairs (M2_repair): the M2 we trained
+
+Rather than wait for a printable sample to appear, `build_repair_pairs.py` (Yujia) creates the chosen
+side by **minimally editing a failing sample's code until it prints**:
+
+```bash
+python build_repair_pairs.py --samples runs/m2_train_k8.jsonl --labels work/m2/labels_v2.jsonl \
+    --work work/m2_repair --out data_files/m2_repair_dpo_pairs.jsonl --per_prompt 2 --anchors 100
+```
+
+1. **Pick the failures to repair:** samples that execute and fail checker v2 **only** because of thin
+   walls (`fab_reasons == "thin_wall"`), with distinct code per prompt. That gives 878 samples from
+   239 prompts.
+2. **Generate candidate edits.** The size of the edit comes from the measured thinnest wall:
+   `d = (0.6 mm - wall_p05_mm) * L / 50`, where L is the part's longest side. That is how much
+   thicker the wall must be at the 50 mm print scale. The candidate edits are:
+   - add d to one length literal: in `.extrude()`, `.rect()`, `.box()`, or a variable named like
+     depth/thick/height/width;
+   - change one radius: in `.circle()` or a radius variable (+d/2 for a rod, -d or +d for the inner or
+     outer wall of a ring);
+   - shrink one hole loop toward its centroid by d (or all hole loops together), which thickens the
+     wall around the hole.
+
+   Candidates are tried in order of how closely the edited number matches the measured wall, at most
+   8 per sample.
+3. **Verify each candidate, and keep the first that passes all of:**
+   - re-execute the edited code;
+   - same number of solids as before;
+   - checker v2: printable without supports;
+   - CD(edited, original) <= 1.0 (x1e3), so the shape barely changes.
+4. **Build the pair.** rejected = the original response. chosen = the same response with only the edited
+   numbers in the code block changed. The `<think>` reasoning is left as it was, so it may still quote the
+   old value. The preference signal is therefore exactly "thicken
+   the feature that is too thin, change nothing else". At most 2 pairs per prompt.
+5. **Add anchors (`--anchors 100`)** for prompts whose 8 samples all pass. chosen = the faithful sample;
+   rejected = the same sample with its thinnest extrude needlessly thickened by 0.5 mm at print scale.
+   This teaches the model not to thicken parts that are already printable.
+
+Every attempt is cached in `<work>/attempts.jsonl`, so the script resumes. It writes
+`m2_repair_dpo_pairs.jsonl` (same `{"prompt","chosen","rejected","meta"}` format as M2; `meta.type` is
+`repair` or `anchor`, and `meta.edit` shows the change, e.g. `0.0033->0.0045` or `shrink_loop0`) and
+`m2_repair_dpo_pairs_summary.json`.
+
+**Yield:** 485 of the 878 failing samples were repaired, and 393 had no candidate that passed. With at
+most 2 per prompt, that gives **278 repair pairs from 141 prompts, plus 100 anchors = 378 pairs**.
+
+- Edit types: 202 single-number edits and 76 hole-loop shrinks.
+- Thinnest wall (median) goes from 0.25 mm to 0.60 mm.
+- CD to the original shape is 0.039 (median).
+- The other 98 prompts have their thin features in sketch geometry that the rules don't cover. These
+  are left out, not forced.
+
+**Independent re-check** (all 756 responses re-run through `execute.py` + `build_dpo_pairs.py label`):
+- 278/278 chosen execute and are printable without supports.
+- 278/278 rejected execute and fail only `thin_wall`.
+- 100/100 anchor chosen are printable.
+- CD to GT changes by +0.022 (median) and +0.147 (max), x1e3.
+
+**Training:** `MODE="dpo"`, `NAME="M2_repair"`, 48 steps (2 epochs), with the same trainer settings as
+every other model. The trainer kept 373 pairs and dropped 5 that are longer than 3,072 tokens (data hash
+`c768c5b465561fb3`). Ran on one Colab L4 in 101 min. Loss went from 0.693 to about 0.35–0.40, and the
+reward margin from 0 to about 1.0.
 
 ## Metric definitions (what goes into Section 2)
 

@@ -1,0 +1,9 @@
+print_id,model,uid,status,file,checker_nosupport,checker_reasons,single_part,size_mm
+P1,M2_repair,00558741,ok,P1_M2_repair_00558741.stl,False,floating_body,False,50.0x50.0x23.4
+P2,M2_repair,00270008,ok,P2_M2_repair_00270008.stl,False,floating_body,False,50.0x38.0x27.7
+P3,M2_repair,00320090,ok,P3_M2_repair_00320090.stl,True,,True,27.3x50.0x19.1
+P4,M2_repair,00892022,ok,P4_M2_repair_00892022.stl,False,thin_wall,True,50.0x6.9x39.0
+P5,M2_repair,00390273,ok,P5_M2_repair_00390273.stl,True,,True,50.0x12.5x12.5
+P6,M2_repair,00582713,ok,P6_M2_repair_00582713.stl,True,,True,50.0x50.0x45.3
+P7,M2_repair,00166331,ok,P7_M2_repair_00166331.stl,False,thin_wall,True,50.0x50.0x0.3
+P8,M2_repair,00688915,ok,P8_M2_repair_00688915.stl,True,,True,50.0x19.3x44.6
