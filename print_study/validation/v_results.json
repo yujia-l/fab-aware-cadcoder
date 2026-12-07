@@ -1,0 +1,93 @@
+{
+ "V01": {
+  "pred": "pass",
+  "sliced": true,
+  "printed_ok": true
+ },
+ "V02": {
+  "pred": "pass",
+  "sliced": true,
+  "printed_ok": true
+ },
+ "V03": {
+  "pred": "pass",
+  "sliced": true,
+  "printed_ok": true
+ },
+ "V04": {
+  "pred": "pass",
+  "sliced": true,
+  "printed_ok": true
+ },
+ "V05": {
+  "pred": "pass",
+  "sliced": true,
+  "printed_ok": true,
+  "note": "slicer floating-cantilever warning; printed, minor strings/sag under the cantilever arms"
+ },
+ "V06": {
+  "pred": "pass",
+  "sliced": true,
+  "printed_ok": true
+ },
+ "V07": {
+  "pred": "fail_thin",
+  "sliced": false,
+  "printed_ok": false,
+  "note": "slicer: empty initial layer"
+ },
+ "V08": {
+  "pred": "fail_thin",
+  "sliced": false,
+  "printed_ok": false,
+  "note": "not printed (slicer produced nothing usable)"
+ },
+ "V09": {
+  "pred": "fail_thin",
+  "sliced": false,
+  "printed_ok": false,
+  "note": "slicer: empty initial layer"
+ },
+ "V10": {
+  "pred": "fail_thin",
+  "sliced": false,
+  "printed_ok": false,
+  "note": "not printed (slicer produced nothing usable)"
+ },
+ "V11": {
+  "pred": "fail_thin",
+  "sliced": true,
+  "printed_ok": false,
+  "note": "printed, failed (user photo 2026-12-04)"
+ },
+ "V12": {
+  "pred": "fail_floating",
+  "sliced": true,
+  "printed_ok": false,
+  "note": "printed, failed (user photo 2026-12-04)"
+ },
+ "V13": {
+  "pred": "fail_floating",
+  "sliced": true,
+  "printed_ok": false,
+  "note": "printed, failed (user photo 2026-12-04)"
+ },
+ "V14": {
+  "pred": "fail_floating",
+  "sliced": true,
+  "printed_ok": false,
+  "note": "printed, failed (user photo 2026-12-04)"
+ },
+ "V15": {
+  "pred": "fail_overhang",
+  "sliced": true,
+  "printed_ok": false,
+  "note": "printed, failed (user photo 2026-12-04)"
+ },
+ "V16": {
+  "pred": "fail_overhang",
+  "sliced": true,
+  "printed_ok": false,
+  "note": "printed, failed (user photo 2026-12-04)"
+ }
+}

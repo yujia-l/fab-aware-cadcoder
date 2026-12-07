@@ -56,3 +56,9 @@ do not re-orient or rescale in the slicer). Score with `validation/scoring_sheet
 Note before printing: 4 of the 6 repair pairs (and 34% of all 278 repair pairs) are needle-like rods
 (~1-2 mm x 50 mm, standing upright in the checker's orientation). The checker does not model slenderness,
 so a "repaired" rod may still fail; that outcome would show a checker blind spot, not only a repair failure.
+
+## Validation results (Dec 4): `validation/v_results.json`
+V01-V16 checker v2 predictions vs the real printer: **16/16 agree**. V01-V06 (predicted pass) sliced and
+printed fine (V05 with a slicer cantilever warning and minor sag). V07-V10 (predicted thin wall) did not
+slice into anything usable; V11-V16 (predicted thin wall / floating / overhang) sliced but the prints
+failed. Photo of V11-V16: `validation/v11_16_tray.jpg`.

@@ -1,0 +1,85 @@
+{
+  "name": "pc_numeric",
+  "n_prompts": 198,
+  "n_gt_failed_excluded": 0,
+  "n_scored": 198,
+  "n_eval_errors_excluded": 0,
+  "mean_cd": 164.50269964604908,
+  "median_cd": 14.575340389423479,
+  "ir": 0.5050505050505051,
+  "mean_cd_ci95": [
+    75.15324153089315,
+    327.437531171155
+  ],
+  "median_cd_ci95": [
+    3.3877840883668435,
+    27.990568506909227
+  ],
+  "ir_ci95": [
+    0.0,
+    1.5151515151515151
+  ],
+  "mean_iou": NaN,
+  "mean_cd_centered": 32.521237832776045,
+  "median_cd_centered": 6.490836312793612,
+  "median_cd_centered_ci95": [
+    2.803806124878075,
+    13.478995940792275
+  ],
+  "dim_err_pred_median": 0.25,
+  "dim_err_gt_median": 3.3333333333358956e-05,
+  "dim_within5pct_pred": 0.5050505050505051,
+  "dim_within5pct_gt": 33.83838383838384,
+  "n_with_stated_dims": 73,
+  "failure_breakdown": {
+    "error": 1
+  },
+  "truncated_generations": 0,
+  "fab_config": {
+    "target_mm": 50.0,
+    "min_wall_mm": 0.45,
+    "thin_frac_max": 0.05,
+    "overhang_deg": 45.0,
+    "overhang_width_max_mm": 5.0,
+    "bed_tol_mm": 0.1,
+    "n_rays": 2000,
+    "build_volume_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "slicer": null,
+    "slicer_config": null,
+    "seed": 0,
+    "version": "v2"
+  },
+  "fab_rate_support_all": 72.22222222222221,
+  "fab_rate_nosupport_all": 56.060606060606055,
+  "fab_rate_support_given_valid": 72.58883248730965,
+  "fab_rate_nosupport_given_valid": 56.34517766497462,
+  "fab_fail_reasons_given_valid_pct": {
+    "thin_wall": 27.41,
+    "floating_body": 13.2,
+    "overhang": 8.63
+  },
+  "by_complexity_tertile": {
+    "low": {
+      "n": 68,
+      "ir": 0.0,
+      "median_cd": 0.27088065951005147,
+      "fab_nosupport_all": 64.70588235294117
+    },
+    "mid": {
+      "n": 66,
+      "ir": 0.0,
+      "median_cd": 42.688054407714425,
+      "fab_nosupport_all": 53.03030303030303
+    },
+    "high": {
+      "n": 64,
+      "ir": 1.5625,
+      "median_cd": 25.14027301921561,
+      "fab_nosupport_all": 50.0
+    }
+  }
+}

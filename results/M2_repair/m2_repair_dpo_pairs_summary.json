@@ -1,0 +1,25 @@
+{
+  "failing_samples": 878,
+  "failing_prompts": 239,
+  "attempt_outcomes": {
+    "repaired": 485,
+    "no_candidate_passed": 393
+  },
+  "repair_pairs": 278,
+  "prompts_with_pair": 141,
+  "anchor_pairs": 100,
+  "cd_to_orig_median": 0.03881346598509365,
+  "settings": {
+    "samples": "runs/m2_train_k8.jsonl",
+    "labels": "work/m2/labels_v2.jsonl",
+    "work": "work/m2_repair",
+    "out": "data_files/m2_repair_dpo_pairs.jsonl",
+    "per_prompt": 2,
+    "target_mm": 0.6,
+    "cd_max": 1.0,
+    "max_cands": 8,
+    "anchors": 100,
+    "limit_prompts": null,
+    "jobs": 2
+  }
+}

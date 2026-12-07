@@ -1,0 +1,22 @@
+{
+ "name": "M5",
+ "base": "B0",
+ "n_scored": 985,
+ "n_valid": 976,
+ "n_thin_wall_only": 53,
+ "n_repaired": 30,
+ "edits": {
+  "shrink_loop": 4,
+  "one_number": 26
+ },
+ "fab_rate_nosupport_given_valid_B0": 89.95901639344262,
+ "fab_rate_nosupport_given_valid": 93.0327868852459,
+ "fab_rate_nosupport_all": 92.18274111675127,
+ "ir": 0.9137055837563413,
+ "note": "IR and shape are B0's; each repair moves the shape by CD <= cd_max (x1e3) from B0's output",
+ "config": {
+  "target_mm": 0.6,
+  "cd_max": 1.0,
+  "max_cands": 8
+ }
+}

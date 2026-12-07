@@ -1,0 +1,42 @@
+{
+  "mode": "sft",
+  "data": "/kaggle/input/datasets/yujialiu6/sftc-train/sftc_train.jsonl",
+  "name": "SFTc",
+  "out": "/kaggle/working/adapters",
+  "model": "gudo7208/CAD-Coder",
+  "max_steps": 100,
+  "epochs": 1.923,
+  "lr": 0.0002,
+  "beta": 0.1,
+  "rank": 16,
+  "alpha": 32,
+  "lora_dropout": 0.05,
+  "effective_batch": 16,
+  "per_device_batch": 1,
+  "max_len": 3072,
+  "save_steps": 50,
+  "seed": 0,
+  "limit": null,
+  "no_4bit": false,
+  "grad_accum": 16,
+  "n_examples": 825,
+  "n_dropped_too_long": 11,
+  "data_sha256": "970c4cc2c52caa8a",
+  "steps": 100,
+  "train_minutes": 147.63,
+  "sec_per_step": 88.6,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "lora_targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "quant": "nf4-4bit"
+}

@@ -190,6 +190,55 @@ every other model. The trainer kept 373 pairs and dropped 5 that are longer than
 `c768c5b465561fb3`). Ran on one Colab L4 in 101 min. Loss went from 0.693 to about 0.35–0.40, and the
 reward margin from 0 to about 1.0.
 
+## M3: print constraint in the prompt (no training)
+
+`constraint_prompts.py` writes the prompt files; `run_inference.py --idx_file --suffix_file` appends the
+text to each user prompt (and stores the full `prompt` in every output row).
+
+```bash
+python constraint_prompts.py --data data/cad_data_test_cot.json --n 1000 --gt_work work/gt --out_dir pc_code
+python run_inference.py --data data/cad_data_test_cot.json --out runs/full_B0_numeric.jsonl \
+    --idx_file pc_code/idx.json --suffix_file pc_code/suffix_numeric.json --seed 0 --tp 2
+```
+
+`numeric` states the limits in the description's units (wall >= 0.009 L, overhang <= 0.1 L, L = GT
+longest side; 15 prompts whose GT does not run use the longest stated dimension, `desc_dims.py`), which is
+checker v2's 0.45 mm / 5 mm at the 50 mm print scale. Kaggle: `full_constraint_kaggle.ipynb` (1,000 prompts)
+and `prompt_constraint_kaggle.ipynb` (198-prompt pilot, three variants). Results: `results/M3_prompt_constraint/`.
+
+## M4: SFT with printing rules (SFTc)
+
+```bash
+python build_sftc.py --k8 runs/m2_train_k8.jsonl --pairs results/M2_repair/m2_repair_dpo_pairs.jsonl \
+    --plan results/M4_sftc/plan.json --out sftc_train.jsonl
+```
+
+836 examples: (A) prompt + constraint -> rule-repaired response (278), (B) prompt + constraint -> already
+printable response (278), (C) prompt only -> original response (280). Constrained responses get an extra
+"Print constraint check" step at the end of `<think>`. Trained with `training/sftc_train_kaggle.ipynb`
+(shared trainer, same settings as B1/M1, 100 steps), evaluated with `full_constraint_kaggle.ipynb`
+(`NAME = "SFTc"`). Results: `results/M4_sftc/`.
+
+## M5: rule repair after generation (no training)
+
+```bash
+python repair_after_gen.py --per_sample results/B0/per_sample_B0_v2.csv \
+    --preds results/B0/b0_test1000.jsonl --work work/m5 --out_dir results/M5_repair_after_gen
+```
+
+Applies `build_repair_pairs.repair_one` (same rules and acceptance checks as M2_repair) to the 53 B0 test
+outputs that fail only on thin walls; 30 are repaired. Results: `results/M5_repair_after_gen/`.
+
+## Analyses (`analysis/`)
+
+| Script | Question |
+|---|---|
+| `prompt_determinism.py` | Do B0's 8 samples of a prompt differ in printability? (almost never) |
+| `scale_sweep.py` | Which failures would pass if printed larger than 50 mm? |
+| `plate_check.py` | Are thin walls plates whose thickness the description asks for? |
+
+Numbers: `results/analysis/README.md`.
+
 ## Metric definitions (what goes into Section 2)
 
 | Metric | Definition |
