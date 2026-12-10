@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "model": "/root/.cache/huggingface/hub/models--gudo7208--CAD-Coder/snapshots/958288771567413ff8688d49e43db7ccc21980d0",
+    "lora": null,
+    "max_lora_rank": 16,
+    "data": "/tmp/cadcoder_data/cad_data_test_cot.json",
+    "out": "/kaggle/working/runs/pc_B0_none.jsonl",
+    "n": null,
+    "seed": 0,
+    "k": 1,
+    "temperature": 0.7,
+    "top_p": 0.7,
+    "max_tokens": 4096,
+    "dtype": "float16",
+    "backend": "vllm",
+    "tp": 2,
+    "gpu_mem": 0.9,
+    "max_model_len": 8192,
+    "enforce_eager": false,
+    "hf_batch": 8,
+    "cot_prompt": false,
+    "idx_file": "/kaggle/working/pc_code/idx.json",
+    "suffix_file": null,
+    "chunk": 128
+  },
+  "runs": [
+    {
+      "started": "2026-12-02 23:05:02",
+      "model_load_seconds": 196.91266894340515,
+      "generation_seconds": 418.16698479652405,
+      "generated_tokens": 126524,
+      "n_prompts_run": 198,
+      "gpu": [
+        "Tesla T4",
+        "Tesla T4"
+      ]
+    }
+  ],
+  "total_generation_hours": 0.11615749577681224
+}

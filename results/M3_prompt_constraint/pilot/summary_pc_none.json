@@ -1,0 +1,83 @@
+{
+  "name": "pc_none",
+  "n_prompts": 198,
+  "n_gt_failed_excluded": 0,
+  "n_scored": 198,
+  "n_eval_errors_excluded": 0,
+  "mean_cd": 161.05829140850418,
+  "median_cd": 10.415502562753396,
+  "ir": 0.0,
+  "mean_cd_ci95": [
+    74.372978857456,
+    327.8644954547879
+  ],
+  "median_cd_ci95": [
+    3.259002711959292,
+    26.780016848183386
+  ],
+  "ir_ci95": [
+    0.0,
+    0.0
+  ],
+  "mean_iou": NaN,
+  "mean_cd_centered": 31.852064397087865,
+  "median_cd_centered": 6.406989896964802,
+  "median_cd_centered_ci95": [
+    2.3651859094591643,
+    12.045115229726635
+  ],
+  "dim_err_pred_median": 0.25,
+  "dim_err_gt_median": 3.3333333333358956e-05,
+  "dim_within5pct_pred": 0.0,
+  "dim_within5pct_gt": 33.83838383838384,
+  "n_with_stated_dims": 73,
+  "failure_breakdown": {},
+  "truncated_generations": 0,
+  "fab_config": {
+    "target_mm": 50.0,
+    "min_wall_mm": 0.45,
+    "thin_frac_max": 0.05,
+    "overhang_deg": 45.0,
+    "overhang_width_max_mm": 5.0,
+    "bed_tol_mm": 0.1,
+    "n_rays": 2000,
+    "build_volume_mm": [
+      256.0,
+      256.0,
+      256.0
+    ],
+    "slicer": null,
+    "slicer_config": null,
+    "seed": 0,
+    "version": "v2"
+  },
+  "fab_rate_support_all": 70.70707070707071,
+  "fab_rate_nosupport_all": 52.02020202020202,
+  "fab_rate_support_given_valid": 70.70707070707071,
+  "fab_rate_nosupport_given_valid": 52.02020202020202,
+  "fab_fail_reasons_given_valid_pct": {
+    "thin_wall": 29.29,
+    "floating_body": 14.65,
+    "overhang": 9.09
+  },
+  "by_complexity_tertile": {
+    "low": {
+      "n": 68,
+      "ir": 0.0,
+      "median_cd": 0.27088065951005147,
+      "fab_nosupport_all": 64.70588235294117
+    },
+    "mid": {
+      "n": 66,
+      "ir": 0.0,
+      "median_cd": 42.688054407714425,
+      "fab_nosupport_all": 48.484848484848484
+    },
+    "high": {
+      "n": 64,
+      "ir": 0.0,
+      "median_cd": 17.118567266290896,
+      "fab_nosupport_all": 42.1875
+    }
+  }
+}

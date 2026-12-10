@@ -49,6 +49,10 @@ def parse_args():
     p.add_argument("--hf_batch", type=int, default=8, help="hf backend: prompts per generate() call")
     p.add_argument("--cot_prompt", action="store_true",
                    help="rewrite train-file prompts into the test-time CoT prompt (use for M2 sampling)")
+    p.add_argument("--idx_file", default=None,
+                   help="json file with {\"idx\": [...]}: run exactly these test indices instead of --n/--seed")
+    p.add_argument("--suffix_file", default=None,
+                   help="json {idx: text} appended to each user prompt (prompt-constraint experiment)")
     p.add_argument("--chunk", type=int, default=128, help="prompts per write-out (resume granularity)")
     return p.parse_args()
 
@@ -120,6 +124,9 @@ def main():
     a = parse_args()
     data = load_data(a.data)
     idxs = select_indices(len(data), a.n, a.seed)
+    if a.idx_file:
+        idxs = sorted(json.load(open(a.idx_file))["idx"])
+    suffix = json.load(open(a.suffix_file)) if a.suffix_file else {}
 
     done = set()
     if os.path.exists(a.out):  # resume
@@ -148,6 +155,7 @@ def main():
             users = [data[i]["messages"][0]["content"] for i in chunk]
             if a.cot_prompt:
                 users = [to_cot_prompt(u) for u in users]
+            users = [u + suffix.get(str(i), "") for i, u in zip(chunk, users)]
             prompts = [build_prompt(u) for u in users]
             for i, user, draws in zip(chunk, users, backend.generate(prompts, s)):
                 uid = os.path.basename(data[i].get("model_path", f"sample_{i}")).replace(".pth", "")
@@ -156,7 +164,7 @@ def main():
                     fout.write(json.dumps({
                         "idx": i, "uid": uid, "draw": d, "response": text, "code": extract_code(text),
                         "n_prompt_tokens": n_prompt, "n_gen_tokens": n_tok, "finish_reason": fin,
-                        **({"prompt": user} if a.cot_prompt else {}),
+                        **({"prompt": user} if (a.cot_prompt or suffix) else {}),
                     }, ensure_ascii=False) + "\n")
             fout.flush()
             el = time.time() - t0

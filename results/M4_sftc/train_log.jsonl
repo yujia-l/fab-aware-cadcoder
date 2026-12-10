@@ -1,0 +1,21 @@
+{"loss": 0.2715, "grad_norm": 0.08972914516925812, "learning_rate": 0.00019994755690455152, "epoch": 0.09696969696969697, "step": 5, "elapsed_min": 6.87, "sec_per_step": 82.5, "eta_min": 130.6}
+{"loss": 0.1596, "grad_norm": 0.11586714535951614, "learning_rate": 0.0001981178176898239, "epoch": 0.19393939393939394, "step": 10, "elapsed_min": 14.06, "sec_per_step": 84.3, "eta_min": 126.5}
+{"loss": 0.1027, "grad_norm": 0.16641061007976532, "learning_rate": 0.00019372067050063438, "epoch": 0.2909090909090909, "step": 15, "elapsed_min": 21.6, "sec_per_step": 86.4, "eta_min": 122.4}
+{"loss": 0.0868, "grad_norm": 0.10165533423423767, "learning_rate": 0.00018687117365181512, "epoch": 0.3878787878787879, "step": 20, "elapsed_min": 29.12, "sec_per_step": 87.4, "eta_min": 116.5}
+{"loss": 0.0781, "grad_norm": 0.0925038754940033, "learning_rate": 0.00017774855506796496, "epoch": 0.48484848484848486, "step": 25, "elapsed_min": 36.58, "sec_per_step": 87.8, "eta_min": 109.7}
+{"loss": 0.0719, "grad_norm": 0.1020585298538208, "learning_rate": 0.00016659152250116812, "epoch": 0.5818181818181818, "step": 30, "elapsed_min": 44.06, "sec_per_step": 88.1, "eta_min": 102.8}
+{"loss": 0.0723, "grad_norm": 0.10648538172245026, "learning_rate": 0.0001536920173648984, "epoch": 0.6787878787878788, "step": 35, "elapsed_min": 51.54, "sec_per_step": 88.4, "eta_min": 95.7}
+{"loss": 0.07, "grad_norm": 0.10517948865890503, "learning_rate": 0.00013938757562492873, "epoch": 0.7757575757575758, "step": 40, "elapsed_min": 59.23, "sec_per_step": 88.8, "eta_min": 88.8}
+{"loss": 0.0701, "grad_norm": 0.0984010100364685, "learning_rate": 0.00012405249563662537, "epoch": 0.8727272727272727, "step": 45, "elapsed_min": 66.5, "sec_per_step": 88.7, "eta_min": 81.3}
+{"loss": 0.068, "grad_norm": 0.10169468820095062, "learning_rate": 0.00010808804403614043, "epoch": 0.9696969696969697, "step": 50, "elapsed_min": 74.02, "sec_per_step": 88.8, "eta_min": 74.0}
+{"loss": 0.0607, "grad_norm": 0.10211687535047531, "learning_rate": 9.19119559638596e-05, "epoch": 1.0581818181818181, "step": 55, "elapsed_min": 80.77, "sec_per_step": 88.1, "eta_min": 66.1}
+{"loss": 0.0579, "grad_norm": 0.10116799920797348, "learning_rate": 7.594750436337467e-05, "epoch": 1.1551515151515153, "step": 60, "elapsed_min": 88.05, "sec_per_step": 88.0, "eta_min": 58.7}
+{"loss": 0.0605, "grad_norm": 0.0975559875369072, "learning_rate": 6.061242437507131e-05, "epoch": 1.2521212121212122, "step": 65, "elapsed_min": 95.36, "sec_per_step": 88.0, "eta_min": 51.3}
+{"loss": 0.055, "grad_norm": 0.09377814829349518, "learning_rate": 4.630798263510162e-05, "epoch": 1.3490909090909091, "step": 70, "elapsed_min": 102.88, "sec_per_step": 88.2, "eta_min": 44.1}
+{"loss": 0.0547, "grad_norm": 0.09074626863002777, "learning_rate": 3.340847749883191e-05, "epoch": 1.446060606060606, "step": 75, "elapsed_min": 110.24, "sec_per_step": 88.2, "eta_min": 36.7}
+{"loss": 0.0545, "grad_norm": 0.10060582309961319, "learning_rate": 2.2251444932035094e-05, "epoch": 1.543030303030303, "step": 80, "elapsed_min": 117.93, "sec_per_step": 88.4, "eta_min": 29.5}
+{"loss": 0.0579, "grad_norm": 0.11522629857063293, "learning_rate": 1.3128826348184887e-05, "epoch": 1.6400000000000001, "step": 85, "elapsed_min": 125.2, "sec_per_step": 88.4, "eta_min": 22.1}
+{"loss": 0.0554, "grad_norm": 0.09194531291723251, "learning_rate": 6.2793294993656494e-06, "epoch": 1.7369696969696968, "step": 90, "elapsed_min": 132.75, "sec_per_step": 88.5, "eta_min": 14.8}
+{"loss": 0.0578, "grad_norm": 0.09720592945814133, "learning_rate": 1.882182310176095e-06, "epoch": 1.833939393939394, "step": 95, "elapsed_min": 140.15, "sec_per_step": 88.5, "eta_min": 7.4}
+{"loss": 0.0582, "grad_norm": 0.11739210784435272, "learning_rate": 5.2443095448506674e-08, "epoch": 1.930909090909091, "step": 100, "elapsed_min": 147.61, "sec_per_step": 88.6, "eta_min": 0.0}
+{"train_runtime": 8857.3376, "train_samples_per_second": 0.181, "train_steps_per_second": 0.011, "total_flos": 9.735747909920256e+16, "train_loss": 0.0811668562889099, "epoch": 1.930909090909091, "step": 100, "elapsed_min": 147.62, "sec_per_step": 88.6, "eta_min": 0.0}
